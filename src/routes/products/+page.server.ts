@@ -19,9 +19,7 @@ export const load: PageServerLoad = async () => {
     .leftJoin(categories, eq(products.categoryId, categories.id))
     .orderBy(products.name);
 
-  const categoriesList = await db.select().from(categories).orderBy(categories.name); // NEW
-
-  return { products: rows, categories: categoriesList };
+  return { products: rows };
 };
 
 // create action

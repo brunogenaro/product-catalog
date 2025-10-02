@@ -1,14 +1,8 @@
-import type { Actions, PageServerLoad } from './$types';
+import type { Actions } from './$types';
 import { db } from '$lib/server/db';
 import { categories } from '$lib/server/db/schema';
 import { fail, redirect } from '@sveltejs/kit';
 import { eq } from 'drizzle-orm';
-
-export const load: PageServerLoad = async function load() {
-  const rows = await db.select().from(categories).orderBy(categories.name);
-
-  return { categories: rows };
-};
 
 function parseCategory(formData: FormData) {
   const name = String(formData.get('name') ?? '').trim();

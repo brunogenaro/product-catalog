@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { categoriesStore } from '$lib/stores/categories';
+
   export let data: {
     products: Array<{ id: string; name: string; price: number; categoryName: string | null }>;
-    categories: Array<import('$lib/server/db/schema').CategoryRecord>;
   };
 
   const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -62,7 +63,7 @@
       required
     >
       <option value=''>Select category</option>
-      {#each data.categories as c}
+      {#each $categoriesStore as c}
         <option value={c.id}>{c.name}</option>
       {/each}
     </select>

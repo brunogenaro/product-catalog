@@ -1,7 +1,5 @@
 <script lang="ts">
-  export let data: {
-    categories: Array<{ id: string; name: string }>;
-  };
+  import { categoriesStore } from '$lib/stores/categories';
 
   let name = '';
   let editId: string | null = null;
@@ -50,7 +48,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each data.categories as c}
+        {#each $categoriesStore as c}
           <tr class="border-t">
             <td class="p-2">{c.name}</td>
             <td class="p-2 text-right">
@@ -67,7 +65,7 @@
             </td>
           </tr>
         {/each}
-        {#if data.categories.length === 0}
+        {#if $categoriesStore.length === 0}
           <tr>
             <td class="p-4 text-center text-gray-500">No categories found</td>
           </tr>
