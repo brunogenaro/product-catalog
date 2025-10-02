@@ -42,5 +42,16 @@ export const actions: Actions = {
     await db.update(categories).set(parsed).where(eq(categories.id, id));
 
     throw redirect(303, '/categories');
+  },
+
+  delete: async ({ request }) => {
+    const formData = await request.formData();
+    const id = String(formData.get('id') ?? '').trim();
+
+    if (!id) return fail(400, { error: 'Invalid id' });
+
+    await db.delete(categories).where(eq(categories.id, id));
+
+    throw redirect(303, '/categories');
   }
 };

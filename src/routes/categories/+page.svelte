@@ -57,6 +57,12 @@
               <button type="button" class="px-3 py-1 border rounded cursor-pointer" on:click={() => startEdit(c)}>Edit</button>
               <form method="post" action="?/delete" class="inline">
                 <input type="hidden" name="id" value={c.id} />
+                <button
+                  class="px-3 py-1 border rounded text-red-700 cursor-pointer hover:bg-red-50 transition"
+                  aria-label="Delete category"
+                >
+                  Delete
+                </button>
               </form>
             </td>
           </tr>
