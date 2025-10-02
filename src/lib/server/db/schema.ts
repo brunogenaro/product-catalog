@@ -25,3 +25,9 @@ export const productRelations = relations(products, ({ one }) => ({
     references: [categories.id]
   })
 }));
+
+export type CategoryRecord = typeof categories.$inferSelect;
+export type NewCategoryRecord = typeof categories.$inferInsert;
+
+export type ProductRecord = typeof products.$inferSelect;
+export type NewProductRecord = typeof products.$inferInsert;

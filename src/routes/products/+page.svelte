@@ -1,13 +1,55 @@
 <script lang="ts">
   export let data: {
     products: Array<{ id: string; name: string; price: number; categoryName: string | null }>;
+    categories: Array<import('$lib/server/db/schema').CategoryRecord>;
   };
 
   const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+  let name = '';
+  let price: number | '' = '';
+  let categoryId = '';
 </script>
 
 <div class="max-w-5xl mx-auto p-6 space-y-4">
   <h1 class="text-2xl font-bold">Products</h1>
+
+  <form method="post" action="?/create" class="grid grid-cols-1 md:grid-cols-4 gap-2 items-start">
+    <input
+      name="name"
+      bind:value={name}
+      placeholder="Product name"
+      class="p-2 border rounded md:col-span-2"
+      required
+    />
+
+    <input
+      name="price"
+      type="number"
+      min="0"
+      step="0.01"
+      bind:value={price}
+      placeholder="Price"
+      class="p-2 border rounded"
+      required
+    />
+
+    <select
+      name="categoryId"
+      bind:value={categoryId}
+      class="p-2 border rounded"
+      required
+    >
+      <option value=''>Select category</option>
+      {#each data.categories as c}
+        <option value={c.id}>{c.name}</option>
+      {/each}
+    </select>
+
+    <div class="md:col-span-4">
+      <button class="px-4 py-2 bg-black text-white rounded">Add product</button>
+    </div>
+  </form>
 
   <div class="overflow-x-auto border rounded">
     <table class="w-full text-sm">
