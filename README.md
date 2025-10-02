@@ -2,6 +2,17 @@
 
 A small CRUD app to manage products and categories, with real-time updates and basic statistics.
 
+# Live Demo
+Use this URL to play with the Product Catalog online: https://product-catalog-mauve-one.vercel.app/products
+
+## How to Test Supabase Realtime (Live)
+
+You can verify realtime end to end on the deployed site in a couple of ways.
+
+1. Open **two tabs** of the deployed `/products` page (Tab A and Tab B).
+2. In **Tab A**, use the form to **add**, **edit**, or **delete** a product.
+3. **Tab B** should refresh within ~1s with the updated list.
+
 ## Tech Stack
 
 - SvelteKit (TypeScript)
