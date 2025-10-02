@@ -1,4 +1,5 @@
 import { pgTable, uuid, text, real } from 'drizzle-orm/pg-core';
+import { relations } from 'drizzle-orm';
 
 export const categories = pgTable('categories', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -13,3 +14,14 @@ export const products = pgTable('products', {
     .references(() => categories.id, { onDelete: 'cascade' })
     .notNull()
 });
+
+export const categoryRelations = relations(categories, ({ many }) => ({
+  products: many(products)
+}));
+
+export const productRelations = relations(products, ({ one }) => ({
+  category: one(categories, {
+    fields: [products.categoryId],
+    references: [categories.id]
+  })
+}));
