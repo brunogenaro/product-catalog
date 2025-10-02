@@ -4,6 +4,7 @@
   export let data: {
     products: Array<{ id: string; name: string; price: number; categoryName: string | null }>;
     search: string;
+    filter: string;
   };
 
   const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -39,8 +40,16 @@
       class="p-2 border rounded"
       aria-label="Search products by name"
     />
+
+    <select name="category" class="p-2 border rounded" aria-label="Filter by category">
+      <option value=''>All categories</option>
+      {#each $categoriesStore as c}
+        <option value={c.id} selected={data.filter === c.id ? true : false}>{c.name}</option>
+      {/each}
+    </select>
+
     <div class="md:col-span-4">
-      <button class="px-4 py-2 bg-black text-white rounded">Search Product</button>
+      <button class="px-4 py-2 bg-black text-white rounded">Search/Filter Product</button>
     </div>
   </form>
 
