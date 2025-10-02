@@ -1,4 +1,37 @@
+# Node
 node_modules
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# SvelteKit
+.svelte-kit
+.vite
+
+# Build outputs by adapters
+build
+.vercel
+.netlify
+.output
+
+# Env and local secrets
 .env
 .env.*
- 
+
+# Drizzle
+drizzle/**/meta
+# keep migrations tracked
+!drizzle/migrations
+!drizzle/*.sql
+
+# Tests and coverage
+coverage
+playwright-report
+test-results
+
+# Editor junk
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
