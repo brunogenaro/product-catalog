@@ -1,4 +1,9 @@
 <script lang="ts">
+  // Wire real-time Supabase capabilities
+  import { onMount } from 'svelte';
+  import { invalidateAll } from '$app/navigation';
+  import { createBrowserSupabaseClient } from '$lib/supabase/client';
+
   import { categoriesStore } from '$lib/stores/categories';
 
   export let data: {
@@ -6,6 +11,28 @@
     search: string;
     filter: string;
   };
+  let products: typeof data.products = [];
+  $: products = data.products;
+
+  // Real-time Supabase
+  onMount(() => {
+    const supabase = createBrowserSupabaseClient();
+
+    const channel = supabase
+      .channel('realtime:products')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'products' },
+        async () => {
+          await invalidateAll();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  });
 
   const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
 
@@ -112,7 +139,7 @@
         </tr>
       </thead>
       <tbody>
-        {#each data.products as p}
+        {#each products as p (p.id)}
           <tr class="border-t">
             <td class="p-2">{p.name}</td>
             <td class="p-2">{p.categoryName ?? 'Uncategorized'}</td>
@@ -128,7 +155,7 @@
             </td>
           </tr>
         {/each}
-        {#if data.products.length === 0}
+        {#if products.length === 0}
           <tr>
             <td class="p-4 text-center text-gray-500" colspan="3">No products found</td>
           </tr>
