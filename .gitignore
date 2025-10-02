@@ -7,6 +7,7 @@ yarn-error.log*
 
 # SvelteKit
 .svelte-kit
+.svelte-kit/*
 .vite
 
 # Build outputs by adapters
@@ -35,3 +36,4 @@ test-results
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+.svelte-kit
