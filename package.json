@@ -17,7 +17,8 @@
 		"db:migrate": "drizzle-kit migrate",
 		"db:studio": "drizzle-kit studio",
 		"seed": "tsx scripts/seed.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "postinstall": "svelte-kit sync",
+    "typecheck": "svelte-kit sync && tsc --noEmit -p tsconfig.json"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
@@ -49,5 +50,6 @@
 		"@supabase/supabase-js": "^2.58.0",
 		"dotenv": "^17.2.3",
 		"postgres": "^3.4.7"
-	}
+	},
+  "engines": { "node": ">=20.19 <21" }
 }
