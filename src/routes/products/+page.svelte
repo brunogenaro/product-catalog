@@ -9,12 +9,33 @@
   let name = '';
   let price: number | '' = '';
   let categoryId = '';
+
+  let editId: string | null = null;
+
+  function startEdit(p: { id: string; name: string; price: number; categoryId: string }): void {
+    editId = p.id;
+    name = p.name;
+    price = p.price;
+    categoryId = p.categoryId;
+  }
+1
+
+  function resetForm(): void {
+    editId = null;
+    name = '';
+    price = '';
+    categoryId = '';
+  }
 </script>
 
 <div class="max-w-5xl mx-auto p-6 space-y-4">
   <h1 class="text-2xl font-bold">Products</h1>
 
-  <form method="post" action="?/create" class="grid grid-cols-1 md:grid-cols-4 gap-2 items-start">
+  <form method="post" action={editId ? '?/update' : '?/create'} class="grid grid-cols-1 md:grid-cols-4 gap-2 items-start">
+    {#if editId}
+      <input type="hidden" name="id" value={editId} />
+    {/if}
+
     <input
       name="name"
       bind:value={name}
@@ -47,7 +68,12 @@
     </select>
 
     <div class="md:col-span-4">
-      <button class="px-4 py-2 bg-black text-white rounded">Add product</button>
+      <button class="px-4 py-2 bg-black text-white rounded">
+        {editId ? 'Edit' : 'Add'} product
+      </button>
+      {#if editId}
+        <button type="button" class="px-4 py-2 border rounded" on:click={resetForm}>Cancel</button>
+      {/if}
     </div>
   </form>
 
@@ -58,6 +84,7 @@
           <th class="text-left p-2">Name</th>
           <th class="text-left p-2">Category</th>
           <th class="text-right p-2">Price</th>
+          <th class="text-right p-2">Action</th>
         </tr>
       </thead>
       <tbody>
@@ -66,6 +93,7 @@
             <td class="p-2">{p.name}</td>
             <td class="p-2">{p.categoryName ?? 'Uncategorized'}</td>
             <td class="p-2 text-right">{fmt.format(p.price)}</td>
+            <td class="p-2 text-right"><button type="button" class="px-3 py-1 border rounded cursor-pointer" on:click={() => startEdit(p)}>Edit</button></td>
           </tr>
         {/each}
         {#if data.products.length === 0}

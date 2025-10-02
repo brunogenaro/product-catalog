@@ -37,6 +37,20 @@ function parseProductForm(formData: FormData) {
   return { name, price, categoryId } as const;
 }
 
+async function updateProduct(formData: FormData) {
+  const id = String(formData.get('id') ?? '').trim();
+
+  if (!id) return fail(400, { error: 'Missing id' });
+
+  const parsed = parseProductForm(formData);
+
+  if ('error' in parsed) return fail(400, parsed);
+
+  await db.update(products).set(parsed).where(eq(products.id, id));
+
+  return { ok: true } as const;
+}
+
 export const actions: Actions = {
   async create({ request }) {
     const formData = await request.formData();
@@ -45,6 +59,14 @@ export const actions: Actions = {
     if ('error' in parsed) return fail(400, parsed);
 
     await db.insert(products).values(parsed);
+
+    throw redirect(303, '/products');
+  },
+
+  async update({ request }) {
+    const response = await updateProduct(await request.formData());
+
+    if ('status' in response) return response; // in case of fail()
 
     throw redirect(303, '/products');
   }
