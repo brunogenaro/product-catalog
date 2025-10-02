@@ -3,6 +3,7 @@
 
   export let data: {
     products: Array<{ id: string; name: string; price: number; categoryName: string | null }>;
+    search: string;
   };
 
   const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
@@ -30,6 +31,19 @@
 </script>
 
 <div class="max-w-5xl mx-auto p-6 space-y-4">
+  <form method="get" class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-2 mb-4">
+    <input
+      name="search"
+      value={data.search}
+      placeholder="Search by name"
+      class="p-2 border rounded"
+      aria-label="Search products by name"
+    />
+    <div class="md:col-span-4">
+      <button class="px-4 py-2 bg-black text-white rounded">Search Product</button>
+    </div>
+  </form>
+
   <h1 class="text-2xl font-bold">Products</h1>
 
   <form method="post" action={editId ? '?/update' : '?/create'} class="grid grid-cols-1 md:grid-cols-4 gap-2 items-start">

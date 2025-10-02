@@ -3,10 +3,18 @@ import { products, categories } from '$lib/server/db/schema';
 import { db } from '$lib/server/db';
 
 import { fail, redirect } from '@sveltejs/kit';
-import { eq } from 'drizzle-orm';
+import { eq, ilike, and } from 'drizzle-orm';
 
 // Load products and categories
-export const load: PageServerLoad = async () => {
+export const load: PageServerLoad = async ({ url }) => {
+  const search = (url.searchParams.get('search') ?? '').trim();
+  // const category = url.searchParams.get('category') ?? '';
+
+  const where = [
+    search ? ilike(products.name, `%${search}%`) : undefined
+    // category ? eq(products.categoryId, category) : undefined
+  ].filter(Boolean);
+
   const rows = await db
     .select({
       id: products.id,
@@ -17,7 +25,13 @@ export const load: PageServerLoad = async () => {
     })
     .from(products)
     .leftJoin(categories, eq(products.categoryId, categories.id))
+    .where(where.length ? and(...where) : undefined)
     .orderBy(products.name);
+
+  console.log({
+    where
+    // products
+  });
 
   return { products: rows };
 };
