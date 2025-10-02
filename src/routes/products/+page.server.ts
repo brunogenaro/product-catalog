@@ -69,5 +69,16 @@ export const actions: Actions = {
     if ('status' in response) return response; // in case of fail()
 
     throw redirect(303, '/products');
+  },
+
+  delete: async ({ request }) => {
+    const formData = await request.formData();
+    const id = String(formData.get('id') ?? '').trim();
+
+    if (!id) return fail(400, { error: 'Missing id' });
+
+    await db.delete(products).where(eq(products.id, id));
+
+    throw redirect(303, '/products');
   }
 };

@@ -93,7 +93,15 @@
             <td class="p-2">{p.name}</td>
             <td class="p-2">{p.categoryName ?? 'Uncategorized'}</td>
             <td class="p-2 text-right">{fmt.format(p.price)}</td>
-            <td class="p-2 text-right"><button type="button" class="px-3 py-1 border rounded cursor-pointer" on:click={() => startEdit(p)}>Edit</button></td>
+            <td class="p-2 text-right">
+              <button type="button" class="px-3 py-1 border rounded cursor-pointer" on:click={() => startEdit(p)}>Edit</button>
+              <form method="post" action="?/delete" class="inline">
+                <input type="hidden" name="id" value={p.id} />
+                <button class="px-3 py-1 border rounded text-red-600 cursor-pointer hover:bg-red-50 transition">
+                  Delete
+                </button>
+              </form>
+            </td>
           </tr>
         {/each}
         {#if data.products.length === 0}
